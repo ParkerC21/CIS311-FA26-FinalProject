@@ -19,7 +19,7 @@
   <script src="js/main.js" defer></script>
 </head>
 
-<body class>
+<body class="bg-white text-purple min-h-screen flex flex-col">
   <!-- SVG sprite: each <symbol> is drawn wherever <use href="#icon-..."> appears. -->
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
     <symbol id="icon-menu" viewBox="0 0 24 24">
@@ -59,49 +59,190 @@
  
 
   <!-- ===================== HEADER ===================== -->
-  
+  <header class="bg-purple text-white h-(--header-height) flex items-center justify-between fixed inset-x-0 top-0 px-6 xl:px-8 z-50">
+    <button class="grid size-11 place-items-center text-2xl xl:hidden">
+      <svg class="stroke-current stroke-2 icon">
+        <use href="#icon-menu" />
+      </svg>
+    </button>
+
+    <nav class="hidden xl:flex items-center gap-8 font-bold" aria-label="Main">
+      <a class="hover:opacity-70" href="#">SNACK'N WAFFLES</a>
+      <a class="hover:opacity-70" href="#">STUFFED WAFFLES</a>
+      <a class="hover:opacity-70" href="#">FOOD SERVICE</a>
+    </nav>
+
+    <button class="hidden xl:grid size-11 place-items-center" type="button" aria-label="Search">
+      <svg class="stroke-current stroke-2 icon">
+        <use href="#icon-search" />
+      </svg>
+    </button>
+
+    <a href="#" class="absolute top-0 w-40 md:w-50 left-1/2 -translate-x-1/2">
+      <img src="assets/images/logo.png" alt="Snack'n Waffles" >
+    </a>
+  </header>
+
 
   <!-- ===================== MOBILE MENU (native dialog) ===================== -->
 
 
-  <main id="main">
+  <main id="main" class="flex-1">
     <!-- ===================== HERO ===================== -->
-   
+    <section class="bg-hero bg-cover bg-bottom grid max-lg:grid-cols-1 lg:grid-cols-3 items-center justify-items-center gap-8 min-h-96 md:min-h-screen pt-20">
+      <img src="assets/images/hero-waffle.png" alt="blueberry waffle" class="hero-waffle max-w-xs max-lg:hidden hover:rotate-8">
+      
+      <div class="flex flex-col items-center gap-6">
+        <h1 class="text-5xl md:text-7xl font-bold text-center text-white leading-tight">WILD<br/>BLUEBERRY!</h1>
+        <div class="text-center text-white text-lg md:text-2xl font-heading">
+          <p class="max-md:hidden text-white">READY TO EAT,</p>
+          <p class="max-md:hidden text-white">ALREADY SWEET!</p>
+        </div>
+      </div>
+      
+      <img src="assets/images/hero-pack.png" alt="hero pack" class="hero-pack max-w-xs max-lg:hidden hover:rotate-8">
+    </section>
 
     <!-- ===================== PRODUCT ===================== -->
-    
+    <section class="bg-white px-6 md:px-12 lg:px-16 py-12 md:py-16">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 md:gap-12 max-w-6xl mx-auto">
+        <!-- Gallery Left -->
+        <div class="flex flex-col gap-4">
+          <div class="bg-gray-100 rounded-lg overflow-hidden h-96 md:h-auto flex items-center justify-center">
+            <img id="main-image" src="assets/images/gallery-1.png" alt="Wild Blueberry Waffles" class="w-full h-full object-cover">
+          </div>
+          <div class="flex gap-3 overflow-x-auto">
+            <button class="gallery-thumb border-2 border-blue-500 rounded flex-shrink-0" onclick="changeImage(this)">
+              <img src="assets/images/gallery-1-thumb.png" alt="" class="w-20 h-20 md:w-24 md:h-24 object-cover">
+            </button>
+            <button class="gallery-thumb border-2 border-gray-300 rounded flex-shrink-0" onclick="changeImage(this)">
+              <img src="assets/images/gallery-2-thumb.png" alt="" class="w-20 h-20 md:w-24 md:h-24 object-cover">
+            </button>
+            <button class="gallery-thumb border-2 border-gray-300 rounded flex-shrink-0" onclick="changeImage(this)">
+              <img src="assets/images/gallery-3-thumb.png" alt="" class="w-20 h-20 md:w-24 md:h-24 object-cover">
+            </button>
+            <button class="gallery-thumb border-2 border-gray-300 rounded flex-shrink-0" onclick="changeImage(this)">
+              <img src="assets/images/gallery-4-thumb.png" alt="" class="w-20 h-20 md:w-24 md:h-24 object-cover">
+            </button>
+            <button class="gallery-thumb border-2 border-gray-300 rounded flex-shrink-0" onclick="changeImage(this)">
+              <img src="assets/images/gallery-5-thumb.png" alt="" class="w-20 h-20 md:w-24 md:h-24 object-cover">
+            </button>
+          </div>
+        </div>
+
+        <!-- Content Right -->
+        <div class="flex flex-col justify-center gap-6">
+          <h2 class="text-4xl md:text-5xl font-bold text-purple">Wild Blueberry!</h2>
+          
+          <p class="text-gray-700 text-base md:text-lg leading-relaxed">
+            Phenomenal flavor, straight out of the freezer! Snack'n Waffles are ready to eat, already sweet making them the perfect breakfast, lunch and snack, no matter how much else you have on your plate!
+          </p>
+
+          <ul class="space-y-2 text-black">
+            <li class="flex items-start gap-3">
+              <span class="text-purple">•</span>
+              <span>6 individually wrapped Snack'n Waffles per box</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="text-purple">•</span>
+              <span>42% less sugar than waffles with syrup</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="text-purple">•</span>
+              <span>5g of protein</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="text-purple">•</span>
+              <span>Made in a nut free facility</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="text-purple">•</span>
+              <span>No artificial flavors, preservatives or colors added</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="text-purple">•</span>
+              <span>No high fructose corn syrup</span>
+            </li>
+          </ul>
+
+          <div class="mt-6 space-y-2">
+            <button class="w-full flex justify-between items-center px-4 py-3 border border-gray-300 rounded hover:bg-gray-50 font-semibold text-black">
+              <span>INGREDIENTS</span>
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+              </svg>
+            </button>
+            <button class="w-full flex justify-between items-center px-4 py-3 border border-gray-300 rounded hover:bg-gray-50 font-semibold text-black">
+              <span>NUTRITION</span>
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
 
     <!-- ===================== PARALLAX BANNER ===================== -->
    
 
 
     <!-- ===================== MORE FLAVORS ===================== -->
- 
+    <section class="bg-white px-6 md:px-12 py-12 md:py-16">
+      <h2 class="text-3xl md:text-4xl font-bold text-center mb-12 text-purple">MORE FLAVORS TO LOVE</h2>
+      <div class="grid grid-cols-1 sm:grid-cols-2 max-w-2xl mx-auto gap-6 md:gap-8">
+        
+        <div class="flavor-card group">
+          <div class="relative h-64 md:h-80 overflow-hidden rounded-lg bg-white flex items-center justify-center">
+            <img class="flavor-box w-full h-full object-cover transition-opacity duration-300 group-hover:opacity-0" 
+              src="assets/images/flavor-buttery-maple-box.png" alt="Buttery Maple box">
+            <img class="flavor-pack absolute inset-0 w-full h-full object-cover transition-opacity duration-300 opacity-0 group-hover:opacity-100" 
+              src="assets/images/flavor-buttery-maple-pack.png" alt="Buttery Maple pack">
+          </div>
+        </div>
+
+        <div class="flavor-card group">
+          <div class="relative h-64 md:h-80 overflow-hidden rounded-lg bg-white flex items-center justify-center">
+            <img class="flavor-box w-full h-full object-cover transition-opacity duration-300 group-hover:opacity-0" 
+              src="assets/images/flavor-sweet-cinnamon-box.png" alt="Sweet Cinnamon box">
+            <img class="flavor-pack absolute inset-0 w-full h-full object-cover transition-opacity duration-300 opacity-0 group-hover:opacity-100" 
+              src="assets/images/flavor-sweet-cinnamon-pack.png" alt="Sweet Cinnamon pack">
+          </div>
+        </div>
+      </div>
+    </section>
 
     <!-- ===================== TESTIMONIALS ===================== -->
     
   </main>
 
   <!-- ===================== FOOTER ===================== -->
-  <footer class="">
+  <footer class="bg-purple text-white p-8">
+
+    <h3 class="text-xl font-bold mb-4 text-center">STAY IN TOUCH</h3>
+
+    <label class="sr-only" for="footer-email">Email address</label>
+    <input
+      class="block mx-auto mb-3 w-full rounded-full border-2 border-white bg-transparent px-4 py-2 text-white placeholder:text-white p-6"
+
+      id="footer-email" name="email" type="email" placeholder="enter your email" autocomplete="email" required>
+    <button class="bg-orange text-white px-4 py-2 rounded block mx-auto" type="button">Subscribe</button>
     
 
-    <nav aria-label="Footer">
-      <ul>
-        <li><a class="hover:opacity-70" href="#">Snack'n Waffles</a></li>
-        <li><a class="hover:opacity-70" href="#">Stuffed</a></li>
-        <li><a class="hover:opacity-70" href="#">Find us</a></li>
-        <li><a class="hover:opacity-70" href="#">Food service</a></li>
-        <li><a class="hover:opacity-70" href="#">About us</a></li>
-        <li><a class="hover:opacity-70" href="#">FAQ</a></li>
-        <li><a class="hover:opacity-70" href="#">Contact</a></li>
-      </ul>
+    <nav class="flex gap-8 justify-center p-8" aria-label="Footer">
+      <a class="hover:opacity-70" href="#">Snack'n Waffles</a>
+      <a class="hover:opacity-70" href="#">Stuffed</a>
+      <a class="hover:opacity-70" href="#">Find us</a>
+      <a class="hover:opacity-70" href="#">Food service</a>
+      <a class="hover:opacity-70" href="#">About us</a>
+      <a class="hover:opacity-70" href="#">FAQ</a>
+      <a class="hover:opacity-70" href="#">Contact</a>
     </nav>
 
-    <img class="" src="assets/images/logo-white.png" alt="Snack'n Waffles" width="400" height="400"
+    <img class="w-35 block mx-auto" src="assets/images/logo-white.png" alt="Snack'n Waffles" width="400" height="400"
       loading="lazy">
 
-    <ul class="">
+    <ul class="flex gap-4 justify-center p-8 fill-white">
       <li>
         <a class="" href="https://www.instagram.com/snacknwaffles/" target="_blank"
           rel="noopener">
@@ -128,9 +269,9 @@
       </li>
     </ul>
 
-    <p class="">Stuffed Snack'n Waffles: Protected by U.S. Patent US 11,910,799 &amp; other pending patent
+    <p class="font-size-xs text-center p-8 text-white">Stuffed Snack'n Waffles: Protected by U.S. Patent US 11,910,799 &amp; other pending patent
       applications.</p>
-    <p class="">&copy; Snack'n Waffles <span
+    <p class="font-size-xs text-center text-white">&copy; Snack'n Waffles <span
         data-year>2026</span></p>
   </footer>
 </body>

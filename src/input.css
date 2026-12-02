@@ -41,6 +41,11 @@
       --logo-size: 11.25rem;
     }
   }
+
+  p,
+  ul {
+    @apply text-black;
+  }
 }
 
 
